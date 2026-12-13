@@ -1,0 +1,552 @@
+
+/* =========================
+   FINANCE TRACKER
+   Main Theme & Layout
+========================= */
+
+:root {
+    --background: #101116;
+    --card: #080F52;
+    --card-light: #151D68;
+    --text: #F5F5F8;
+    --muted: #A5A8BB;
+    --input: #292B35;
+    --border: #30323D;
+    --green: #45C486;
+    --pink: #F17FA8;
+    --blue: #080F52;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 6%;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.nav-btn,
+.theme-btn {
+    border: none;
+    background: transparent;
+    color: var(--white);
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-btn:hover,
+.theme-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* =========================
+   GREETING
+========================= */
+
+.greeting {
+    text-align: right;
+    margin-bottom: 30px;
+}
+
+.greeting h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.greeting p {
+    color: var(--muted);
+}
+
+/* =========================
+   SUMMARY CARDS
+========================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.summary-card {
+    padding: 24px;
+    border-radius: 18px;
+    background: var(--card);
+    min-height: 135px;
+}
+
+.summary-card h3 {
+    font-size: 15px;
+    font-weight: normal;
+    color: #D7D9E8;
+    margin-bottom: 18px;
+}
+
+.summary-card p {
+    font-size: 25px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.income-card {
+    border-left: 5px solid var(--green);
+}
+
+.expense-card {
+    border-left: 5px solid var(--pink);
+}
+
+.balance-card {
+    border-left: 5px solid #7789FF;
+}
+
+.income-card p {
+    color: var(--green);
+}
+
+.expense-card p {
+    color: var(--pink);
+}
+
+.balance-card p {
+    color: #AAB8FF;
+}
+
+.summary-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   DASHBOARD SECTIONS
+========================= */
+
+.dashboard-section {
+    margin-bottom: 35px;
+}
+
+.dashboard-section h2,
+.chart-section h2,
+.transaction-list h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+/* =========================
+   BUDGET CARDS
+========================= */
+
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.budget-card,
+.savings-card {
+    background: var(--card);
+    padding: 22px;
+    border-radius: 16px;
+}
+
+.budget-card h3,
+.savings-card h3 {
+    font-size: 15px;
+    color: #D7D9E8;
+    margin-bottom: 12px;
+}
+
+.budget-card p,
+.savings-card p {
+    font-size: 22px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.savings-card {
+    margin-top: 15px;
+    border-left: 5px solid #7789FF;
+}
+
+/* =========================
+   EXPENSE CHART
+========================= */
+
+.chart-section {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+.chart-container {
+    background: var(--card);
+    padding: 25px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    min-height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   TRANSACTION LIST
+========================= */
+
+.transaction-list {
+    margin-top: 40px;
+}
+
+.transaction-list h2 {
+    margin-bottom: 20px;
+}
+
+.empty-message {
+    color: var(--muted);
+    text-align: center;
+    padding: 30px 15px;
+    background: var(--card);
+    border-radius: 15px;
+}
+
+/* =========================
+   ADD TRANSACTION PAGE
+========================= */
+
+.page-heading {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+.transaction-form {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 18px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.transaction-form label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 9px;
+    color: #E2E3ED;
+}
+
+.transaction-form input,
+.transaction-form select,
+.transaction-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input);
+    color: var(--white);
+    font-size: 15px;
+    outline: none;
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus,
+.transaction-form textarea:focus {
+    border-color: #7789FF;
+}
+
+.transaction-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.transaction-form select option {
+    background: var(--input);
+    color: var(--white);
+}
+
+/* =========================
+   CATEGORY OPTIONS
+========================= */
+
+.category-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: -10px;
+    margin-bottom: 22px;
+}
+
+.category-options button {
+    padding: 9px 15px;
+    border: 1px solid #626AAB;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.category-options button:hover,
+.category-options button.selected {
+    background: #39458F;
+    border-color: #7789FF;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #39458F;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-btn:hover {
+    background: #4C5AB0;
+}
+
+/* =========================
+   LIGHT MODE
+========================= */
+
+body.light-mode {
+    --background: #F0F1F7;
+    --card: #FFFFFF;
+    --card-light: #E5E8F5;
+    --text: #202235;
+    --muted: #686B7C;
+    --input: #F1F2F7;
+    --border: #D5D7E2;
+}
+
+body.light-mode .navbar {
+    background: var(--card);
+}
+
+body.light-mode .logo,
+body.light-mode .nav-btn,
+body.light-mode .theme-btn {
+    color: #202235;
+}
+
+body.light-mode .summary-card h3,
+body.light-mode .budget-card h3,
+body.light-mode .savings-card h3,
+body.light-mode .transaction-form label {
+    color: #55586A;
+}
+
+body.light-mode .transaction-form input,
+body.light-mode .transaction-form select,
+body.light-mode .transaction-form textarea {
+    color: #202235;
+}
+
+body.light-mode .category-options button {
+    color: #202235;
+}
+
+body.light-mode .category-options button.selected,
+body.light-mode .category-options button:hover {
+    background: #DCE1FF;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 700px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .nav-left,
+    .nav-right {
+        gap: 5px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-btn,
+    .theme-btn {
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 90%;
+        margin: 25px auto;
+    }
+
+    .greeting h1 {
+        font-size: 24px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .summary-card {
+        min-height: 110px;
+        padding: 20px;
+    }
+
+    .budget-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction-form {
+        padding: 22px;
+    }
+
+    .chart-container {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+/* =========================
+   TRANSACTION HISTORY ITEMS
+========================= */
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+    background: var(--card);
+    border-radius: 14px;
+    flex-wrap: wrap;
+}
+
+.transaction-details {
+    flex: 1;
+    min-width: 120px;
+}
+
+.transaction-details h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.transaction-details p {
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.income-amount {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.expense-amount {
+    color: var(--pink);
+    font-weight: bold;
+}
+
+.delete-btn {
+    padding: 8px 13px;
+    border: 1px solid #E76B83;
+    border-radius: 8px;
+    background: transparent;
+    color: #F17FA8;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #A92F50;
+    color: white;
+}
+
+@media (max-width: 380px) {
+    .transaction-item {
+        gap: 10px;
+    }
+
+    .delete-btn {
+        padding: 7px 10px;
+    }
+}

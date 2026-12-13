@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080F52">
+
+    <title>Finance Tracker | Sara</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="nav-left">
+            <span class="logo">Finance Tracker</span>
+        </div>
+
+        <nav class="nav-right">
+            <button id="homeBtn" class="nav-btn active">
+                🏠 Home
+            </button>
+
+            <button id="addBtn" class="nav-btn">
+                ⊕ Add
+            </button>
+
+            <button id="themeToggle" class="theme-btn">
+                🌙
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- HOME PAGE -->
+        <section id="homePage" class="page active">
+
+            <h2 class="greeting">Hello Sara! 👋</h2>
+
+            <!-- FINANCIAL SUMMARY -->
+            <div class="summary-grid">
+
+                <div class="summary-card income-card">
+                    <div class="summary-icon">↗</div>
+                    <div>
+                        <p>JUMLAH PENDAPATAN</p>
+                        <h2 id="totalIncome">RM 0.00</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card expense-card">
+                    <div class="summary-icon">↘</div>
+                    <div>
+                        <p>JUMLAH PERBELANJAAN</p>
+                        <h2 id="totalExpense">RM 0.00</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card balance-card">
+                    <div class="summary-icon">▣</div>
+                    <div>
+                        <p>BAKI SEMASA</p>
+                        <h2 id="totalBalance">RM 0.00</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BUDGET SECTION -->
+            <section class="dashboard-section">
+                <h2>MY BUDGET</h2>
+
+                <div class="budget-grid">
+
+                    <div class="budget-card">
+                        <p>Makan Minum</p>
+                        <h3 id="foodBudget">RM 0.00</h3>
+                        <small>Allocation: 45%</small>
+                    </div>
+
+                    <div class="budget-card">
+                        <p>Keperluan</p>
+                        <h3 id="needsBudget">RM 0.00</h3>
+                        <small>Allocation: 20%</small>
+                    </div>
+
+                    <div class="budget-card">
+                        <p>Hiburan</p>
+                        <h3 id="funBudget">RM 0.00</h3>
+                        <small>Allocation: 15%</small>
+                    </div>
+
+                    <div class="budget-card savings-card">
+                        <p>Simpanan</p>
+                        <h3 id="savingsBudget">RM 0.00</h3>
+                        <small>Allocation: 20%</small>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- EXPENSE PIE CHART -->
+            <section class="dashboard-section chart-section">
+                <h2>CARTA PERBELANJAAN MENGIKUT KATEGORI</h2>
+
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </section>
+
+            <!-- TRANSACTION HISTORY -->
+            <section class="dashboard-section">
+                <h2>SENARAI TRANSAKSI</h2>
+
+                <div id="transactionList" class="transaction-list">
+                    <p class="empty-message">
+                        Belum ada transaksi.
+                    </p>
+                </div>
+            </section>
+
+        </section>
+
+
+        <!-- ADD TRANSACTION PAGE -->
+        <section id="addPage" class="page">
+
+            <div class="page-heading">
+                <h1>Tambah Transaksi</h1>
+                <p>Rekod pendapatan atau perbelanjaan anda</p>
+            </div>
+
+            <form id="transactionForm" class="transaction-form">
+
+                <!-- TRANSACTION TYPE -->
+                <label for="transactionType">
+                    Jenis Transaksi:
+                </label>
+
+                <select id="transactionType" required>
+                    <option value="income" selected>
+                        Pendapatan (Income)
+                    </option>
+
+                    <option value="expense">
+                        Perbelanjaan (Expense)
+                    </option>
+                </select>
+
+
+                <!-- CATEGORY -->
+                <label for="categoryInput">
+                    Kategori:
+                </label>
+
+                <input
+                    type="text"
+                    id="categoryInput"
+                    placeholder="Masukkan kategori..."
+                    required
+                >
+
+                <div id="categoryOptions" class="category-options">
+                </div>
+
+
+                <!-- AMOUNT -->
+                <label for="amount">
+                    Amount (RM):
+                </label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="RM 0.00"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+
+                <!-- NOTES -->
+                <label for="notes">
+                    Nota (pilihan):
+                </label>
+
+                <textarea
+                    id="notes"
+                    placeholder="Tambah nota jika perlu..."
+                    rows="3"
+                ></textarea>
+
+
+                <!-- SUBMIT -->
+                <button type="submit" class="submit-btn">
+                    Submit Transaction
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
